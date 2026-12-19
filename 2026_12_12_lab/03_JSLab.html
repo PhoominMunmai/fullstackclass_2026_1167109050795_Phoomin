@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="04_JS.js"></script>
+    <script type="text/javascript">
+        var a = 10;
+        const b = 20;
+        let c = 30;
+
+        a = 20;
+        // b =30;
+        alert(c);
+
+        //
+        // if(true){
+        //    let c = 50;
+        //    console.log("Inside block: " + c); //40
+        //}
+        //alert("Outside block: " + c);
+
+        //variable value check outside block scope example
+        // if(true) {
+            //var a = 40;
+            //console.log("Inside block: " + a); //40
+        //}
+            //alert("Outside block: " + a);
+
+        //DAta types example
+        //let num = 10;
+        //let sir = "Hello";
+        //let isTrue = true;
+        //let obj = {name: "John", age: 30};
+        //let arr = [1, 2, 3, 4, 5];
+
+        //alert(obj.name);
+        //alert(obj["name"]);
+        //alert(arr[2]);
+
+        //operators example
+        //let x = 10;
+        //let y = 5;
+        //let sum = x + y;
+
+        //conditional statements example
+        // if (x > y) {
+        //     alert("x is greater than y");
+        // }else {
+        //     alert("x is not greater than y");
+        // }
+        //document.getElementById("operation").innerHTML = "Result: 10;
+        function performOperation() {
+            const num1 = parseFloat(document.getElementById("operation1").value);
+            const num2 = parseFloat(document.getElementById("operation2").value);
+            const operation = document.getElementById("operation").value;
+            let result;
+
+            if (!Number.isFinite(num1) || !Number.isFinite(num2)) {
+                alert("Please enter two valid numbers!");
+                return;
+            }
+
+            switch (operation) {
+                case "add":
+                    result = num1 + num2;
+                    break;
+                case "subtract":
+                    result = num1 - num2;
+                    break;
+                case "multiply":
+                    result = num1 * num2;
+                    break;
+                case "divide":
+                    if (num2 !== 0) {
+                        result = num1 / num2;
+                    } else {
+                        alert("Cannot divide by zero!");
+                        return;
+                    }
+                    break;
+                default:
+                    alert("Invalid operation selected!");
+                    return;
+            }
+
+            document.getElementById("calculateHistory").innerHTML += "Result: " + result + "<br>";
+            document.getElementById("operation1").value = "";     
+            alert("Result: " + result);
+        }
+    </script>
+</head>
+<body>
+    <input type="number" id="operation1" placeholder="Enter first number" step="any" required>
+    &nbsp;
+    <select id="operation">
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
+    </select>
+    &nbsp;
+    <input type="number" id="operation2" placeholder="Enter second number" step="any" required>
+    <button onclick="performOperation()">Calculate</button>
+
+    <div id="calculateHistory" style="margin-top: 20px;">
+
+    </div>
+</body>
+</html>

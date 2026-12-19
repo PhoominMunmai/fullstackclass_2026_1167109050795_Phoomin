@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Lab</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="02_Style.css">
+    <style>
+        h1 {
+            color: rgb(255, 0, 157);
+        }
+
+        #myHeader,
+        #myHeading {
+            color: rgb(133, 5, 172);
+        }
+
+        .my-class,
+        .MyClass {
+            color: rgb(133, 5, 172);
+        }
+
+        input[type="text"] {
+            border: 2px solid rgb(133, 5, 172);
+            padding: 5px;
+        }
+
+        span,
+        p {
+            font-size: 40px;
+        }
+
+        div h1 {
+            color: rgb(199, 212, 7);
+        }
+
+        .demo-box {
+            background-color: rgb(240, 240, 240);
+            border: 2px solid rgb(5, 172, 150);
+            border-bottom: 5px solid rgb(245, 16, 0);
+            border-radius: 10px;
+            width: 50%;
+            min-height: 200px;
+            padding: 10px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+
+        #outerDiv {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background-color: rgb(5, 161, 172);
+        }
+
+        #innerDiv {
+            position: static;
+            top: 10px;
+            left: 50px;
+            width: 300px;
+            height: 300px;
+            background-color: rgb(0, 8, 2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="outerDiv">
+        <div id="innerDiv">Hello world</div>
+    </div>
+
+    <div class="demo-box">
+        <h1>H1 inside div</h1>
+        <h2>H2 inside div</h2>
+    </div>
+
+    <span>Welcome to My Web Page</span>
+    <p>This is a paragraph of text on my page.</p>
+
+    <h1>Welcome to myPage 1</h1>
+    <h1>Welcome to myPage 2</h1>
+    <h1>Welcome to myPage 3</h1>
+    <h1 id="myHeading">This is a heading with an ID</h1>
+
+    <h1 class="MyClass">Class Reference</h1>
+    <h1 class="my-class">Class Reference</h1>
+    <h1 class="my-class" id="myHeader">Class and ID Reference</h1>
+
+    <input type="text" placeholder="Enter your name">
+    <br>
+    <input type="text" placeholder="Enter your age">
+</body>
+</html>
